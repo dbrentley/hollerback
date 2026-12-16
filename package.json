@@ -1,0 +1,9 @@
+{
+  "name": "hollerback",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ask questions and exchange notes between local Pi sessions.",
+  "keywords": ["pi-package"],
+  "engines": { "node": ">=22.19.0" },
+  "pi": { "extensions": ["./.pi/extensions/hollerback.ts"] }
+}
