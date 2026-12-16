@@ -47,7 +47,7 @@ If two sessions share a directory, give them descriptions. For example, tell Pi:
 
 ## How delivery works
 
-Each session checks a shared SQLite inbox every 500 ms. A new message triggers a Pi turn when idle or a follow-up when busy. There is no background process to manage. The polling interval is not a guarantee of model response time.
+Each session checks a shared SQLite inbox once per second. A new message triggers a Pi turn when idle or a follow-up when busy. There is no background process to manage. The polling interval is not a guarantee of model response time.
 
 - **Live sessions only.** Reloading or restarting assigns a new ID. Messages addressed to an old ID do not follow the session. After a crash, an old ID may appear online for up to 30 seconds. Run `/hb` again before retrying.
 - **Queued does not mean answered.** A peer can close after a message is queued. If a reply never arrives, check the recipient's model status and tool permissions, including access to `holler_back`.

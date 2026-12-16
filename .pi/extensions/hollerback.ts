@@ -46,7 +46,7 @@ export default function hollerback(pi: ExtensionAPI) {
         if (!warned) ctx.ui.notify(`Hollerback: ${error}`, 'error');
         warned = true;
       }
-    }, 500);
+    }, 1000);
     timer.unref();
   });
 
