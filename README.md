@@ -14,7 +14,7 @@ pi install git:github.com/dbrentley/hollerback
 
 Run `/reload` in each open Pi session, or start new sessions with `pi`. Both sessions need a working model to answer automatically.
 
-**Working from this checkout?** Pi can load `.pi/extensions/hollerback.ts` directly when you trust the project. Open two Pi sessions in the checkout and run `/reload`. Use this instead of installing a second copy.
+**Working from this checkout?** Pi can load `.pi/extensions/hollerback.ts` directly when you trust the project. Open two Pi sessions in the checkout and run `/reload`. Use this instead of installing a second copy. If you change `pi/mailbox.mjs`, quit and restart Pi. `/reload` does not load a new copy of that file.
 
 ## Try it in two terminals
 
@@ -32,7 +32,13 @@ You can also ask Pi in plain language:
 
 > Use Hollerback to find the session working in the backend repo. Ask it which fields the login endpoint returns, then keep working on the form.
 
-If two sessions share a directory, give them descriptions. For example, tell Pi: “Use `announce` to describe this session as the login API owner.”
+## Session IDs
+
+If a session has a name, its ID comes from the name. For example, `/name Login API` gives the ID `login-api`. If another live session already uses that ID, the new one gets `login-api-2`. A session with no name gets a random ID, such as `8dbf3e0d-110`.
+
+If you rename a session, its ID changes too. Open questions and pending answers move to the new ID. Peers must run `/hb` or `discover` again to see the new ID.
+
+If two sessions share a directory, give them names or descriptions. For example, tell Pi: “Use `announce` to describe this session as the login API owner.”
 
 ## Tools available to Pi
 
@@ -49,7 +55,7 @@ If two sessions share a directory, give them descriptions. For example, tell Pi:
 
 Each session checks a shared SQLite inbox once per second. A new message triggers a Pi turn when idle or a follow-up when busy. There is no background process to manage. The polling interval is not a guarantee of model response time.
 
-- **Live sessions only.** Reloading or restarting assigns a new ID. Messages addressed to an old ID do not follow the session. After a crash, an old ID may appear online for up to 30 seconds. Run `/hb` again before retrying.
+- **Live sessions only.** Reloading or restarting an unnamed session assigns a new ID. A named session gets the same ID back if it is free. Mail sent to the old session is not given to the new one. After a crash, an old ID may appear online for up to 30 seconds. Run `/hb` again before retrying.
 - **Queued does not mean answered.** A peer can close after a message is queued. If a reply never arrives, check the recipient's model status and tool permissions, including access to `holler_back`.
 - **Local storage.** Message text and working directories are stored in plaintext in `~/.pi/hollerback/<hostname>/local.db` under your home directory. Messages are not automatically purged. To clear the history, close all local Pi sessions first, then remove that host's Hollerback directory.
 - **Trust boundary.** Use Hollerback only with trusted sessions. Peer text enters the receiving model's context and can trigger model usage and tool calls. Local delivery does not mean the configured model runs locally.

@@ -19,11 +19,21 @@ export default function hollerback(pi: ExtensionAPI) {
     old?.close();
   }
   pi.on('session_shutdown', stop);
+  pi.on('session_info_changed', (event, ctx) => {
+    if (!box) return;
+    const before = box.id;
+    try {
+      const after = box.rename(event.name);
+      if (after !== before) ctx.ui.notify(`Hollerback: you are now ${after}`, 'info');
+    } catch (error) {
+      ctx.ui.notify(`Hollerback: rename failed: ${error}`, 'error');
+    }
+  });
   pi.on('session_start', (_event, ctx) => {
     stop();
     if (ctx.mode !== 'tui') return;
     const dir = join(homedir(), '.pi', 'hollerback', hostname());
-    const current = box = openMailbox(dir, ctx.cwd);
+    const current = box = openMailbox(dir, ctx.cwd, pi.getSessionName());
     let nextBeat = Date.now() + 5000;
     let warned = false;
     timer = setInterval(() => {
